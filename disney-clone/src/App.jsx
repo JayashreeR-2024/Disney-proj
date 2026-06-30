@@ -1,28 +1,102 @@
 import { useState } from 'react';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import './App.css';
 import Header from './Components/Header';
-import Banner from './Components/Banner';
-import MovieSection from './Components/MovieSection';
 import Footer from './Components/Footer';
-
-import movie1 from './assets/Images/movie1.jpg';
-import movie2 from './assets/Images/movie2.jpg';
-import movie3 from './assets/Images/movie3.jpg';
+import Slider from './Components/Slider';
+import ProductionHouse from './Components/ProductionHouse';
+import GenreMovieList from './Components/GenreMovieList';
+import MovieDetail from './Pages/MovieDetail';
+import SearchPage from './Pages/SearchPage';
+import Watchlist from './Pages/Watchlist';
+import OriginalsPage from './Pages/OriginalsPage';
+import MoviesPage from './Pages/MoviesPage';
+import SeriesPage from './Pages/SeriesPage';
+import LoginPage from './Pages/LoginPage';
+import ProtectedRoute from './Components/ProtectedRoute';
 
 function App() {
-  const movies = [movie1, movie2, movie3, movie1, movie2];
-
   return (
-    <div className="bg-black min-h-screen">
-      <Header />
-      <Banner />
-      <MovieSection title="Recommended for You" movies={movies} />
-      <MovieSection title="New Releases" movies={movies} />
-      <MovieSection title="Trending Now" movies={movies} />
-      <div className='mt-auto'>
-        <Footer/>
+    <Router>
+      <div className="bg-black min-h-screen">
+        <Header />
+        <Routes>
+          {/* Login Page - default route for non-logged users */}
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* Protected Home Page */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <>
+                  <Slider />
+                  <ProductionHouse />
+                  <GenreMovieList />
+                </>
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Movie Detail Page */}
+          <Route
+            path="/movie/:id"
+            element={
+              <ProtectedRoute>
+                <MovieDetail />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Search Page */}
+          <Route
+            path="/search"
+            element={
+              <ProtectedRoute>
+                <SearchPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Watchlist Page */}
+          <Route
+            path="/watchlist"
+            element={
+              <ProtectedRoute>
+                <Watchlist />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Menu Pages */}
+          <Route
+            path="/originals"
+            element={
+              <ProtectedRoute>
+                <OriginalsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/movies"
+            element={
+              <ProtectedRoute>
+                <MoviesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/series"
+            element={
+              <ProtectedRoute>
+                <SeriesPage />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+        <Footer />
       </div>
-    </div>
+    </Router>
   );
 }
 
