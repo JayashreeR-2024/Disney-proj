@@ -4,9 +4,9 @@ const movieBaseUrl = "https://api.themoviedb.org/3";
 const api_key = "6a1aa006c54f30022e048eb20d38cf86"; 
 
 const movieByGenreBaseURL =
-  "https://api.themoviedb.org/3/discover/movie?api_key=" + api_key;
+  movieBaseUrl + "/discover/movie?api_key=" + api_key;
 
-// ✅ 1. Trending
+// ✅ 1. Trending Movies
 const getTrendingVideos = axios.get(
   movieBaseUrl + "/trending/movie/week?api_key=" + api_key
 );
@@ -40,6 +40,20 @@ const getMovieById = (id) =>
 const searchMovies = (query) =>
   axios.get(movieBaseUrl + `/search/movie?api_key=${api_key}&query=${query}`);
 
+// ✅ 8. Popular TV Series
+const getPopularSeries = () =>
+  axios.get(movieBaseUrl + `/tv/popular?api_key=${api_key}`);
+
+// ✅ 9. Trending TV Series
+const getTrendingSeries = () =>
+  axios.get(movieBaseUrl + `/trending/tv/week?api_key=${api_key}`);
+
+// ✅ 10. TV Series Details (with trailer)
+const getSeriesById = (id) =>
+  axios.get(
+    movieBaseUrl + `/tv/${id}?api_key=${api_key}&append_to_response=videos`
+  );
+
 export default {
   getTrendingVideos,
   getPopularMovies,
@@ -48,4 +62,7 @@ export default {
   getGenres,
   getMovieById,
   searchMovies,
+  getPopularSeries,
+  getTrendingSeries,
+  getSeriesById,
 };
