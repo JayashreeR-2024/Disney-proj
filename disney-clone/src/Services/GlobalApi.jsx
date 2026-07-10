@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const movieBaseUrl = "https://api.themoviedb.org/3";
-const api_key = "6a1aa006c54f30022e048eb20d38cf86"; 
+const api_key = "  "; // add your api key
 
 const movieByGenreBaseURL =
   movieBaseUrl + "/discover/movie?api_key=" + api_key;
